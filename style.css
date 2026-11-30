@@ -41,6 +41,13 @@ a { color: var(--accent); }
   position: sticky;
   top: 28px;
   align-self: start;
+  /* Scroll the sidebar on its own when it is taller than the window */
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding-right: 8px;
 }
 
 .name {
@@ -292,7 +299,7 @@ a.entry:focus-visible .see-more span { transform: translateX(4px); }
 @media (max-width: 800px) {
   body { font-size: 17px; }
   .layout { grid-template-columns: 1fr; gap: 28px; padding: 24px 16px 64px; }
-  .sidebar { position: static; }
+  .sidebar { position: static; max-height: none; overflow: visible; padding-right: 0; }
   .name { font-size: 3.4rem; }
   .title { margin: 14px 0 20px; }
   .photo { max-width: 180px; }
